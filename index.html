@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BOMB BOX: SUSPENSE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="particle-canvas"></canvas>
+
+        <div class="hud">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="label">LEVEL</span>
+                    <span class="value" id="level">1</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">SCORE</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">COMBO</span>
+                    <span class="value" id="combo">x1</span>
+                </div>
+            </div>
+            <div class="sub-stats">
+                <div id="lives-container">❤️❤️❤️</div>
+                <div id="timer-text">10.0s</div>
+            </div>
+            <div class="timer-bar"><div id="timer-fill"></div></div>
+        </div>
+
+        <div id="board"></div>
+
+        <div id="overlay" class="overlay">
+            <div class="glass-panel">
+                <h1 class="neon-text-yellow">BOMB BOX</h1>
+                <p style="color: #888; margin-bottom: 20px;">Jangan pilih kotak yang berisi bom.</p>
+                <button class="btn-main" onclick="game.start()">MULAI OPERASI</button>
+                <button class="btn-sub" id="mode-toggle" onclick="game.toggleHardcore()">MODE: NORMAL</button>
+            </div>
+        </div>
+
+        <div id="game-over" class="overlay hidden">
+            <div class="glass-panel">
+                <h1 class="neon-text-red">MISSION FAILED</h1>
+                <div class="final-stats">
+                    <p>Skor: <span id="final-score">0</span></p>
+                    <p>Terbaik: <span id="high-score">0</span></p>
+                </div>
+                <button class="btn-main" onclick="game.restart()">REDEPLOY</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="sfx-tick" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <audio id="sfx-boom" src="https://assets.mixkit.co/active_storage/sfx/2592/2592-preview.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
